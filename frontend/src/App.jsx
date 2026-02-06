@@ -10,7 +10,7 @@ function App() {
     setIsLoading(true)
     setError(null)
     try {
-      const response = await fetch('http://localhost:3000/proxy/pokemon/ditto')
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/proxy/pokemon/ditto`)
       if (!response.ok) {
         throw new Error(`Error: ${response.status}`)
       }
@@ -41,7 +41,7 @@ function App() {
               setIsLoading(true)
               setError(null)
               setApiData(null)
-              fetch('http://localhost:3000/proxy/this-resource-does-not-exist')
+              fetch(`${import.meta.env.VITE_API_URL}/proxy/this-resource-does-not-exist`)
                 .then(res => {
                   if (!res.ok) throw new Error(`Error: ${res.status}`)
                   return res.json()
@@ -71,7 +71,7 @@ function App() {
         )}
       </div>
       <p className="read-the-docs">
-        <a href="http://localhost:3000/proxy/pokemon/ditto">Backend URL</a>
+        <a href={`${import.meta.env.VITE_API_URL}/proxy/pokemon/ditto`}>Backend URL</a>
       </p>
     </div>
   )
